@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jira Provisioner (Local)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px}
+    fieldset{margin:16px 0;padding:12px}
+    label{display:block;margin:8px 0 4px}
+    input,select{padding:8px;width:100%;box-sizing:border-box}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{padding:10px 14px;margin-top:12px}
+    pre{white-space:pre-wrap;background:#0b1020;color:#e6edf3;padding:12px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <h2>Jira Provisioner (Local)</h2>
+  <form id="f">
+    <fieldset>
+      <legend>Bağlantı</legend>
+      <label>Base URL</label>
+      <input name="baseUrl" value="http://localhost:8080" />
+      <div class="row">
+        <div>
+          <label>Kullanıcı</label>
+          <input name="username" value="admin" />
+        </div>
+        <div>
+          <label>Parola</label>
+          <input name="password" type="password" value="admin" />
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Proje</legend>
+      <div class="row">
+        <div>
+          <label>Project Key</label>
+          <input name="projectKey" placeholder="TEST" required />
+        </div>
+        <div>
+          <label>Project Name</label>
+          <input name="projectName" placeholder="TEST Project" required />
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Şema Seçimleri (ID)</legend>
+      <div class="row">
+        <div>
+          <label>Issue Type Scheme</label>
+          <select name="its">
+            <option value="10404">[ITS] Software Development</option>
+            <option value="10301">[ITS] TEST A</option>
+            <option value="10302">[ITS] TEST B</option>
+          </select>
+        </div>
+        <div>
+          <label>Issue Type Screen Scheme</label>
+          <select name="itss">
+            <option value="10104">[ITSS] Software Development</option>
+            <option value="10001">[ITSS] TEST A</option>
+            <option value="10002">[ITSS] TEST B</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label>Workflow Scheme</label>
+          <select name="wf">
+            <option value="10206">[WF] Software Development</option>
+            <option value="10200">[WF] TEST A</option>
+            <option value="10201">[WF] TEST B</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+    <button type="submit">Çalıştır</button>
+  </form>
+
+  <div id="out" style="margin-top:16px"></div>
+
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = document.getElementById('f');
+      const data = new FormData(form);
+      const r = await fetch('/provision', { method: 'POST', body: data });
+      const html = await r.text();
+      document.getElementById('out').innerHTML = html;
+    });
+  </script>
+</body>
+<!-- Keep the file simple; server returns <pre> with logs -->
+</html>
+

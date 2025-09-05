@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" Version="1.46.0" />
+  </ItemGroup>
+
+  <Target Name="PlaywrightInstallPwsh" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="pwsh -NoProfile -ExecutionPolicy Bypass -Command &quot;try { playwright install --with-deps chromium } catch { exit 0 }&quot;" ContinueOnError="true" />
+  </Target>
+  <Target Name="PlaywrightInstallPs" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT' and !Exists('$(USERPROFILE)')">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;try { playwright install --with-deps chromium } catch { exit 0 }&quot;" ContinueOnError="true" />
+  </Target>
+</Project>
+
